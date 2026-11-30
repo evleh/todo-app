@@ -40,3 +40,4 @@ build/
 .claude/ldd-quiz-passed
 /interview-prep/
 /docs/exercises/
+/backend/.env
