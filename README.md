@@ -3,6 +3,7 @@
 ![CI](https://github.com/evleh/todo-app/actions/workflows/CI.yml/badge.svg)
 
 A full-stack todo application with a Spring Boot 3 / Java 21 REST API backend and a Vue 3 frontend.
+Todos can have one level of subtasks.
 Started as example code from a backend development course and extended independently to practice and refine full-stack fundamentals — including layered architecture, database persistence, authentication, authorization, and frontend-backend integration.
 Also serves as a testbed for learning how to best use Claude Code as a development tool.
 
@@ -69,11 +70,14 @@ Swagger UI: http://localhost:8080/swagger.html
 ### Todos
 | Method | Path | Access | Description |
 |--------|------|--------|-------------|
-| `GET` | `/todos` | Authenticated | Get all todos owned by the current user |
+| `GET` | `/todos` | Authenticated | Get all top-level todos owned by the current user, each with its nested `subtasks` |
 | `GET` | `/todos/{id}` | Owner or Admin | Get a single todo |
 | `POST` | `/todos` | Authenticated | Create a new todo |
+| `POST` | `/todos/{parentId}/subtasks` | Owner of parent or Admin | Create a subtask under a todo |
 | `PUT` | `/todos/{id}` | Owner or Admin | Update a todo |
-| `DELETE` | `/todos/{id}` | Owner or Admin | Delete a todo |
+| `DELETE` | `/todos/{id}` | Owner or Admin | Delete a todo (its subtasks are deleted too) |
+
+**Subtasks:** nesting is limited to one level. Creating a subtask under a subtask returns `400 Bad Request`. A subtask always belongs to the owner of its parent.
 
 ### Users
 | Method | Path | Access | Description |
@@ -112,10 +116,14 @@ cd backend
 
 ## Continuous Integration
 
-GitHub Actions (`.github/workflows/CI.yml`) runs on every push and pull request to `master`, and can also be triggered manually:
+Two GitHub Actions workflows run on every push and pull request to `master`.
+
+**CI** (`.github/workflows/CI.yml`) — can also be triggered manually:
 
 - **`backend_tests`** — starts a PostgreSQL service container and runs `./mvnw test` against it.
-- **`build_frontend`** — installs dependencies with `npm ci` and runs `npm run build`.
+- **`build_frontend`** — installs dependencies with `npm ci`, runs the linter (`npm run lint`), then `npm run build`.
+
+**CodeQL** (`.github/workflows/codeql.yml`) — static security analysis with the `security-extended` query suite. Scans the Java backend, the TypeScript/Vue frontend, and the workflow files themselves. Findings show up as PR annotations and under the repo's *Security → Code scanning* tab.
 
 ## Known Limitations / What's next
 
