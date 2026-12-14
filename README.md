@@ -7,6 +7,8 @@ Todos can have one level of subtasks.
 Started as example code from a backend development course and extended independently to practice and refine full-stack fundamentals — including layered architecture, database persistence, authentication, authorization, and frontend-backend integration.
 Also serves as a testbed for learning how to best use Claude Code as a development tool.
 
+![Demo of the todo app](docs/images/demo.gif)
+
 To make completing todos more fun, a small reward system plays a canvas sketch when a todo is marked done.
 Currently there is one reward showing a star in which some parameters are randomized to make it unique.
 
@@ -35,6 +37,17 @@ Currently there is one reward showing a star in which some parameters are random
 - **p5.js** — canvas-based reward animation shown when a todo is completed
 
 ## Getting Started
+
+**0. Configure environment variables**
+```bash
+cd backend
+cp .env.example .env
+```
+Then replace the `JWT_SECRET` placeholder in `backend/.env` with a generated key (64 hex characters):
+```bash
+openssl rand -hex 32
+```
+`backend/.env` is gitignored. The app refuses to start without a valid `JWT_SECRET`.
 
 **1. Start the database**
 ```bash
